@@ -10,6 +10,13 @@ compatibility_date = "2024-11-01"
 # Required for the Stripe SDK to run inside Cloudflare's runtime.
 compatibility_flags = ["nodejs_compat"]
 
+# Non-secret runtime variables. The Stripe publishable key is public by design
+# (it ships in the browser), so it lives here and survives every `wrangler deploy`.
+# The SECRET key must NOT go here — set STRIPE_SECRET_KEY as an encrypted Secret
+# in the dashboard (Settings > Variables and Secrets), which persists across deploys.
+[vars]
+VITE_STRIPE_PUBLISHABLE_KEY = "pk_live_51TgsUrPGPaP4PWBz9VXrvlUapYGlies3plmtBoYSAWlH8Bq0aH1DbAXWKNq26N5chogdtWa19XBJEvyGffc6dBHN00aabwraIX"
+
 # The built Vite site is served as static assets.
 [assets]
 directory = "./dist"
