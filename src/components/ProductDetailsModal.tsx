@@ -90,6 +90,9 @@ export default function ProductDetailsModal({ product, onClose, onAddToCart, isI
               ))}
             </div>
 
+            {/* Product description */}
+            <p className="text-sm leading-relaxed text-neutral-400">{product.description}</p>
+
             {/* One-line punchy benefits */}
             <ul className="space-y-2">
               {product.benefits.slice(0, 3).map((b, i) => (
@@ -120,8 +123,31 @@ export default function ProductDetailsModal({ product, onClose, onAddToCart, isI
             <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 pt-1">
               <span className="flex items-center gap-1.5"><Truck className="w-3.5 h-3.5" /> Free over $50</span>
               <span className="flex items-center gap-1.5"><RotateCcw className="w-3.5 h-3.5" /> 30-day returns</span>
-              <span className="flex items-center gap-1.5"><ShieldCheck className={`w-3.5 h-3.5 ${colorMap.text}`} /> Lab tested</span>
             </div>
+
+            {/* Product details */}
+            {(product.certifications?.length || product.shelfLife) && (
+              <div className="bg-neutral-950 rounded-2xl border border-neutral-800 p-4 space-y-2.5">
+                <span className="block text-[9px] font-mono text-neutral-500 uppercase tracking-wider">Product Details</span>
+                {product.certifications && product.certifications.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {product.certifications.map((c, i) => (
+                      <span key={i} className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide py-1 px-2.5 rounded-full border ${colorMap.chip}`}>
+                        <ShieldCheck className="w-3 h-3" /> {c}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <dl className="text-xs space-y-1">
+                  {product.shelfLife && (
+                    <div className="flex items-center justify-between">
+                      <dt className="text-neutral-500 font-mono">Shelf life</dt>
+                      <dd className="text-neutral-200 font-medium">{product.shelfLife}</dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+            )}
           </div>
         </div>
 

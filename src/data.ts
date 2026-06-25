@@ -10,26 +10,28 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 1420,
     category: 'performance',
-    image: '/products/creatine.png',
-    highlights: ['Explosive Strength', 'Instant Mix', 'Zero Fillers', '5g Pure Dose'],
+    image: '/products/creatine.jpg',
+    highlights: ['100% Pure Raw', 'Instant Powder', 'Halal Certified', '5g Pure Dose'],
     benefits: [
       'Increases muscle strength and power output',
       'Accelerates muscular recovery between high-intensity sets',
       'Promotes cellular hydration for muscle fullness',
       'Cognitive and memory support benefits'
     ],
-    description: 'Our 100% pure micronized creatine monohydrate is refined to 200-mesh particles for instant mixability and maximum bioavailability. Unflavored and free from fillers, it is the absolute gold standard for explosive strength and recovery.',
+    description: 'Private Label Creatine Monohydrate Powder — a 100% pure raw, single-ingredient instant powder for sport nutrition, fitness, and gym energy support. Formulated for adults (not recommended for pregnant women), this Halal-certified superfood powder carries a 24-month shelf life and is free from additives and fillers for maximum bioavailability.',
     servingSize: '1 Scoop (5g)',
     servingsPerContainer: 60,
     dosageValue: '5000mg',
     nutritionFacts: [
-      { label: 'Micronized Creatine Monohydrate', value: '5000 mg', dailyValue: '**' }
+      { label: 'Creatine Monohydrate (100% Pure Raw)', value: '5000 mg', dailyValue: '**' }
     ],
     ingredients: [
-      '100% Micronized Creatine Monohydrate'
+      '100% Pure Raw Creatine Monohydrate'
     ],
     howToUse: 'Mix 1 scoop (5g) into 8–12 oz of water, your favorite juice, or protein shake. Consume daily. No loading phase required, though 5g taken 1-2 times daily during the first week can accelerate muscle saturation.',
-    accentColor: 'cyan'
+    accentColor: 'cyan',
+    certifications: ['Halal Certified'],
+    shelfLife: '24 months'
   },
   {
     id: 'ashwa-02',
@@ -40,15 +42,15 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 890,
     category: 'wellness',
-    image: '/products/ashwagandha.png',
-    highlights: ['Stress Control', 'Deep Sleep', 'KSM-66®', 'Calm Focus'],
+    image: '/products/ashwagandha.jpg',
+    highlights: ['Stress Control', 'Deep Sleep', 'KSM-66®', 'Immune Support'],
     benefits: [
       'Reduces cortisol levels and physiological stress',
       'Enhances sleep quality and relaxation',
-      'Supports memory, focus, and overall cognitive health',
-      'Aids in natural testosterone and endurance support'
+      'Supports immune health, memory, and focus',
+      'Aids in natural energy and anti-fatigue support'
     ],
-    description: 'Featuring clinical-grade KSM-66® Ashwagandha, the highest concentration full-spectrum root extract available. This potent adaptogen helps your body resist environmental and physiological stress, fostering natural balance, calm, and vital energy.',
+    description: 'Ashwagandha KSM-66® Extract Capsules — a private-label herbal supplement delivering KSM-66® Ashwagandha root extract in easy-to-take capsules. Designed for adults (not recommended for newborns), this Kosher-certified adaptogen provides sleep support and immune support, helping improve memory and sleep. Carries a 24-month shelf life.',
     servingSize: '1 Capsule',
     servingsPerContainer: 60,
     dosageValue: '600mg',
@@ -63,41 +65,43 @@ export const PRODUCTS: Product[] = [
       'Organic Rice Flour'
     ],
     howToUse: 'Take 1 capsule 1 to 2 times daily with a glass of water, ideally with meals. For optimized sleep, take one capsule 30 minutes before bed.',
-    accentColor: 'violet'
+    accentColor: 'violet',
+    certifications: ['Kosher Certified'],
+    shelfLife: '24 months'
   },
   {
     id: 'protein-03',
     name: 'Elite Whey Isolate',
-    tagline: 'Ultra-Pure Grass-Fed Muscle Growth Fuel',
+    tagline: 'Ultra-Pure Whey Isolate Muscle Growth Fuel',
     price: 49.99,
     originalPrice: 54.99,
     rating: 4.9,
     reviewCount: 2315,
     category: 'recovery',
-    image: '/products/whey-protein.png',
-    highlights: ['25g Protein', 'Grass-Fed', 'Zero Lactose', 'Lean Muscle'],
+    image: '/products/whey-protein.jpg',
+    highlights: ['24g Protein', 'Whey Isolate', 'Powder Form', 'Lean Muscle'],
     benefits: [
-      '25g of pure grass-fed whey isolate per serving',
+      '24g of pure whey protein isolate per serving',
       'Virtually zero lactose, sugar, or gluten',
-      'Rich in naturally occurring BCAAs (5.7g) for muscle synthesis',
-      'Cold-processed microfiltration for maximum protein integrity'
+      'Rich in naturally occurring BCAAs for muscle synthesis',
+      'Sustained energy support to fuel training and recovery'
     ],
-    description: 'Crafted from the milk of grass-fed, pasture-raised cows, our Elite Whey Isolate undergoes a triple cold-filtered cross-flow microfiltration process. The result is an ultra-clean, fast-absorbing protein with a velvety smooth chocolate finish and absolute purity.',
-    servingSize: '1 Scoop (31g)',
-    servingsPerContainer: 30,
-    dosageValue: '25g Protein',
+    description: 'Private Label OEM Whey Protein Isolate Powder — a high-quality protein supplement in fast-absorbing powder form. Made for adults (not recommended for newborns), it provides 24g of protein per serving with energy support and a velvety smooth chocolate finish, and carries a 24-month shelf life.',
+    servingSize: '1 Scoop (30g)',
+    servingsPerContainer: 29,
+    dosageValue: '24g Protein',
     nutritionFacts: [
-      { label: 'Calories', value: '110', dailyValue: '' },
+      { label: 'Calories', value: '106', dailyValue: '' },
       { label: 'Total Fat', value: '0.5 g', dailyValue: '1%' },
       { label: 'Cholesterol', value: '5 mg', dailyValue: '2%' },
-      { label: 'Sodium', value: '100 mg', dailyValue: '4%' },
+      { label: 'Sodium', value: '95 mg', dailyValue: '4%' },
       { label: 'Total Carbohydrate', value: '1 g', dailyValue: '<1%' },
-      { label: 'Protein', value: '25 g', dailyValue: '50%' },
-      { label: 'Calcium', value: '120 mg', dailyValue: '10%' },
-      { label: 'Potassium', value: '160 mg', dailyValue: '4%' }
+      { label: 'Protein', value: '24 g', dailyValue: '48%' },
+      { label: 'Calcium', value: '115 mg', dailyValue: '9%' },
+      { label: 'Potassium', value: '155 mg', dailyValue: '4%' }
     ],
     ingredients: [
-      'Grass-Fed Whey Protein Isolate',
+      'Whey Protein Isolate',
       'Organic Cocoa Powder',
       'Natural Chocolate Flavor',
       'Sunflower Lecithin (for mixability)',
@@ -105,7 +109,8 @@ export const PRODUCTS: Product[] = [
       'Organic Stevia Leaf Extract'
     ],
     howToUse: 'Shake or blend 1 scoop into 6–8 oz of cold water, milk, or your favorite dairy-free beverage. Shake for 20 seconds or until fully dissolved. Ideal for post-workout recovery or a protein boost during the day.',
-    accentColor: 'blue'
+    accentColor: 'blue',
+    shelfLife: '24 months'
   }
 ];
 

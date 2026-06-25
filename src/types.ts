@@ -22,6 +22,9 @@ export interface Product {
   ingredients: string[];
   howToUse: string;
   accentColor: string;
+  /** Supply / product details */
+  certifications?: string[];
+  shelfLife?: string;
 }
 
 export interface CartItem {

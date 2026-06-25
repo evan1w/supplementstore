@@ -10,3 +10,5 @@ coverage/
 # Cloudflare
 .wrangler/
 .dev.vars
+
+.playwright-mcp/

@@ -1,6 +1,6 @@
 # Cloudflare Worker (Workers + Static Assets).
 # name MUST match your Cloudflare project name exactly.
-name = "supplementstore"
+name = "glowscorewebsite"
 
 # The Worker entry point (handles /api/*; everything else falls back to assets).
 main = "worker.js"

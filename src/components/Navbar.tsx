@@ -4,7 +4,7 @@ import { ShoppingBag, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 interface NavbarProps {
   cartItemCount: number;
   onCartClick: () => void;
-  onSectionClick: (section: 'products' | 'purity' | 'science') => void;
+  onSectionClick: (section: 'products' | 'science') => void;
 }
 
 export default function Navbar({ cartItemCount, onCartClick, onSectionClick }: NavbarProps) {
@@ -19,11 +19,11 @@ export default function Navbar({ cartItemCount, onCartClick, onSectionClick }: N
           </span>
           <span className="hidden sm:flex items-center gap-1.5 text-neutral-400">
             <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
-            100% Lab Tested & Certified
+            No Hidden Fillers
           </span>
           <span className="hidden md:flex items-center gap-1.5 text-neutral-400">
             <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            Pure Sourced Ingredients
+            Transparent, Full-Dose Labels
           </span>
         </div>
       </div>
@@ -55,16 +55,10 @@ export default function Navbar({ cartItemCount, onCartClick, onSectionClick }: N
               Shop Range
             </button>
             <button
-              onClick={() => onSectionClick('purity')}
-              className="text-sm font-medium text-neutral-400 hover:text-white transition-colors cursor-pointer"
-            >
-              Purity & Testing
-            </button>
-            <button
               onClick={() => onSectionClick('science')}
               className="text-sm font-medium text-neutral-400 hover:text-white transition-colors cursor-pointer"
             >
-              Our Science
+              Our Approach
             </button>
           </nav>
 

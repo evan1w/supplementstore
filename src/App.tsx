@@ -93,12 +93,10 @@ export default function App() {
   };
 
   // View smooth scroll helper
-  const handleSectionScroll = (section: 'products' | 'purity' | 'science') => {
+  const handleSectionScroll = (section: 'products' | 'science') => {
     let element: HTMLElement | null = null;
     if (section === 'products') {
       element = document.getElementById('catalog-grid');
-    } else if (section === 'purity') {
-      element = document.getElementById('purity-section');
     } else if (section === 'science') {
       element = document.getElementById('science-section');
     }
@@ -145,7 +143,7 @@ export default function App() {
           <div className="max-w-5xl mx-auto text-center space-y-8 relative z-10">
             {/* Tech tag line */}
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-neutral-800 bg-neutral-900/60 font-mono text-[10px] tracking-widest text-cyan-400 uppercase">
-              <Zap className="w-3.5 h-3.5 text-cyan-400 animate-pulse" /> CLN-99.8 Purity Metric
+              <Zap className="w-3.5 h-3.5 text-cyan-400 animate-pulse" /> Clean Supplement Essentials
             </div>
 
             {/* Display Typography */}
@@ -158,7 +156,7 @@ export default function App() {
 
             {/* Subtext description */}
             <p className="max-w-2xl mx-auto text-sm sm:text-base text-neutral-400 leading-relaxed font-sans">
-              We engineer ultra-pure, zero-filler physical performance essentials. Third-party lab verified to 99.8% purity, designed with clinically proven active dosages for absolute physical optimization.
+              Simple, no-filler supplement essentials with fully transparent, full-dose labels — creatine, ashwagandha, and whey isolate for everyday performance and recovery.
             </p>
 
             {/* CTA row */}
@@ -167,13 +165,7 @@ export default function App() {
                 onClick={() => handleSectionScroll('products')}
                 className="py-3.5 px-8 rounded-full bg-cyan-500 hover:bg-cyan-600 text-black text-xs font-bold tracking-wider uppercase shadow-md cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2"
               >
-                Shop Purity Range <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => handleSectionScroll('purity')}
-                className="py-3.5 px-8 rounded-full border border-neutral-800 bg-neutral-900/40 hover:bg-neutral-900 text-neutral-300 hover:text-white text-xs font-bold tracking-wider uppercase cursor-pointer transition-all"
-              >
-                Download Lab Reports
+                Shop Now <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
@@ -181,19 +173,19 @@ export default function App() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-12 border-t border-neutral-900 max-w-4xl mx-auto">
               <div className="flex items-center gap-2.5 justify-center md:justify-start">
                 <ShieldCheck className="w-5 h-5 text-cyan-500 shrink-0" />
-                <span className="text-xs font-mono text-neutral-300">Third-Party Tested</span>
+                <span className="text-xs font-mono text-neutral-300">No Artificial Fillers</span>
               </div>
               <div className="flex items-center gap-2.5 justify-center md:justify-start">
                 <Activity className="w-5 h-5 text-cyan-500 shrink-0" />
-                <span className="text-xs font-mono text-neutral-300">Clinically Dosed</span>
+                <span className="text-xs font-mono text-neutral-300">Transparent Dosing</span>
               </div>
               <div className="flex items-center gap-2.5 justify-center md:justify-start">
                 <Beaker className="w-5 h-5 text-cyan-500 shrink-0" />
-                <span className="text-xs font-mono text-neutral-300">No Filler Formula</span>
+                <span className="text-xs font-mono text-neutral-300">Single-Ingredient Simple</span>
               </div>
               <div className="flex items-center gap-2.5 justify-center md:justify-start">
                 <Award className="w-5 h-5 text-cyan-500 shrink-0" />
-                <span className="text-xs font-mono text-neutral-300">Grass-Fed / Vegan</span>
+                <span className="text-xs font-mono text-neutral-300">Vegetarian Capsules</span>
               </div>
             </div>
           </div>
@@ -352,7 +344,7 @@ export default function App() {
               </span>
             </div>
             <p className="text-[11px] leading-relaxed text-neutral-500">
-              A meticulously designed, clinical-grade supplements ecosystem targeting absolute cellular performance, adaptive mental resilience, and post-workout muscle restoration. Engineered without fillers or compromises.
+              Simple supplement essentials for performance, calm, and recovery — creatine, ashwagandha, and whey isolate, made without unnecessary fillers.
             </p>
           </div>
 
@@ -366,17 +358,17 @@ export default function App() {
             </ul>
           </div>
 
-          {/* Science & Trust Column */}
+          {/* Commitment Column */}
           <div className="md:col-span-3 space-y-3">
             <h5 className="text-[10px] font-mono font-bold text-white uppercase tracking-widest">Commitment</h5>
             <ul className="space-y-1.5 text-xs text-neutral-500 leading-normal">
               <li className="flex items-start gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                <span>Third-Party Lab Accredited (ISO/IEC)</span>
+                <span>Transparent, full-dose labels</span>
               </li>
               <li className="flex items-start gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                <span>Non-GMO & FDA Regulated Sourcing</span>
+                <span>No hidden fillers or binders</span>
               </li>
             </ul>
           </div>
@@ -385,7 +377,7 @@ export default function App() {
           <div className="md:col-span-3 space-y-3">
             <h5 className="text-[10px] font-mono font-bold text-white uppercase tracking-widest">Inquiries</h5>
             <p className="text-xs text-neutral-500 leading-normal">
-              Have questions regarding HPLC analysis report batches or orders?<br />
+              Have questions about our products or your order?<br />
               <span className="text-neutral-300 font-mono">support@supplementstore.test</span>
             </p>
           </div>
