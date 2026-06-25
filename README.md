@@ -47,12 +47,40 @@ Use Stripe's test card `4242 4242 4242 4242`, any future expiry, any CVC, any ZI
 
 ### How it works / things to know
 
-- **Prices are authoritative on the server.** `server.js` recomputes the order
-  total from its own price list (`PRICES`) — so the browser can't change what it
-  pays. **Keep `PRICES` / `PROMOS` in `server.js` in sync with `src/data.ts`.**
-- **Going live:** swap in your live keys (`pk_live_…` / `sk_live_…`) and deploy
-  `server.js` somewhere it can run (the production build is served by it too via
-  `npm run build` + `npm start`).
+- **Prices are authoritative on the server.** The amount charged is recomputed
+  from `functions/_lib/pricing.js` — so the browser can't change what it pays.
+  This one file is shared by the local server AND the Cloudflare Function.
+  **Keep `PRICES` / `PROMOS` there in sync with `src/data.ts`.**
 - **Recommended next step:** add a Stripe [webhook](https://stripe.com/docs/webhooks)
   for `payment_intent.succeeded` to fulfill orders reliably (don't rely only on
   the browser confirming success).
+
+## Deploying to Cloudflare Pages (with GitHub)
+
+The Stripe endpoint is a **Cloudflare Pages Function** at
+`functions/api/create-payment-intent.js`, so the whole site (frontend + payment
+API) runs on Cloudflare. `server.js` is only used for local development.
+
+1. **Push to GitHub** — create an empty repo at https://github.com/new (no
+   README/.gitignore), then:
+   ```
+   git remote add origin https://github.com/<you>/<repo>.git
+   git push -u origin main
+   ```
+2. **Create the Pages project** — Cloudflare dashboard → **Workers & Pages** →
+   **Create** → **Pages** → **Connect to Git** → pick the repo. Build settings:
+   - Framework preset: **Vite** (or None)
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+3. **Add environment variables** (Pages project → **Settings → Environment
+   variables**), for **Production** (and Preview):
+   - `STRIPE_SECRET_KEY` = your `sk_live_…` (mark as a **Secret**)
+   - `VITE_STRIPE_PUBLISHABLE_KEY` = your `pk_live_…`
+   Redeploy after adding them (the publishable key is baked in at build time).
+4. **Compatibility flag** — `wrangler.toml` already sets `nodejs_compat`. If the
+   Function errors, also add it under **Settings → Functions → Compatibility
+   flags** for Production and Preview.
+5. **Custom domain** — Pages project → **Custom domains** → **Set up a domain** →
+   enter your Cloudflare-managed domain. Cloudflare adds the DNS automatically.
+
+Every `git push` to `main` now auto-builds and deploys.
