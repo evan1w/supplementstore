@@ -1,6 +1,6 @@
 # Cloudflare Pages configuration.
-# name must be lowercase letters, numbers and hyphens only.
-name = "supplement-store"
+# name MUST match your Cloudflare Pages project name exactly.
+name = "supplementstore"
 
 # Vite outputs the static site here; Cloudflare serves it as the frontend.
 pages_build_output_dir = "dist"
