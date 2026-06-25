@@ -1,0 +1,12 @@
+# Cloudflare Pages configuration.
+# name must be lowercase letters, numbers and hyphens only.
+name = "supplement-store"
+
+# Vite outputs the static site here; Cloudflare serves it as the frontend.
+pages_build_output_dir = "dist"
+
+# Recent date enables the modern Workers runtime.
+compatibility_date = "2024-11-01"
+
+# Required for the Stripe SDK to run inside Cloudflare's runtime.
+compatibility_flags = ["nodejs_compat"]
