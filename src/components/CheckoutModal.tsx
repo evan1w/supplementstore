@@ -83,6 +83,8 @@ export default function CheckoutModal({
       body: JSON.stringify({
         items: cartItems.map((i) => ({ id: i.product.id, quantity: i.quantity })),
         promoCode,
+        shipping,
+        orderId,
       }),
     })
       .then(async (res) => {

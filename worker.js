@@ -38,14 +38,40 @@ export default {
       });
 
       try {
-        const { items, promoCode } = await request.json();
+        const { items, promoCode, shipping, orderId } = await request.json();
         const amount = computeAmountCents(items, promoCode);
+
+        // Trim + cap each field so we never forward oversized/garbage data to Stripe.
+        const s = (v) => (typeof v === 'string' ? v.trim().slice(0, 200) : '');
+
+        // Only build a Stripe shipping object if we have at least a name + line1.
+        const shippingParam =
+          shipping && s(shipping.fullName) && s(shipping.address)
+            ? {
+                name: s(shipping.fullName),
+                address: {
+                  line1: s(shipping.address),
+                  city: s(shipping.city),
+                  state: s(shipping.state),
+                  postal_code: s(shipping.zipCode),
+                  country: 'US',
+                },
+              }
+            : undefined;
+
+        const email = shipping && s(shipping.email);
 
         const paymentIntent = await stripe.paymentIntents.create({
           amount,
           currency: 'usd',
           automatic_payment_methods: { enabled: true },
+          ...(shippingParam ? { shipping: shippingParam } : {}),
+          // Stripe emails a receipt to this address on success (live mode).
+          ...(email ? { receipt_email: email } : {}),
           metadata: {
+            orderId: s(orderId),
+            customerName: shippingParam ? shippingParam.name : '',
+            customerEmail: email || '',
             promoCode: promoCode || '',
             itemCount: String(items.reduce((n, i) => n + Number(i.quantity), 0)),
           },
