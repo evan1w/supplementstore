@@ -48,39 +48,32 @@ Use Stripe's test card `4242 4242 4242 4242`, any future expiry, any CVC, any ZI
 ### How it works / things to know
 
 - **Prices are authoritative on the server.** The amount charged is recomputed
-  from `functions/_lib/pricing.js` — so the browser can't change what it pays.
-  This one file is shared by the local server AND the Cloudflare Function.
+  from `lib/pricing.js` — so the browser can't change what it pays. This one file
+  is shared by the local server AND the Cloudflare Worker.
   **Keep `PRICES` / `PROMOS` there in sync with `src/data.ts`.**
 - **Recommended next step:** add a Stripe [webhook](https://stripe.com/docs/webhooks)
   for `payment_intent.succeeded` to fulfill orders reliably (don't rely only on
   the browser confirming success).
 
-## Deploying to Cloudflare Pages (with GitHub)
+## Deploying to Cloudflare (with GitHub)
 
-The Stripe endpoint is a **Cloudflare Pages Function** at
-`functions/api/create-payment-intent.js`, so the whole site (frontend + payment
-API) runs on Cloudflare. `server.js` is only used for local development.
+Deployed as a **Cloudflare Worker with static assets** (`worker.js` +
+`wrangler.toml`): the Worker serves the built site from `dist/` and handles
+`POST /api/create-payment-intent`. `server.js` is only for local development.
 
-1. **Push to GitHub** — create an empty repo at https://github.com/new (no
-   README/.gitignore), then:
+1. **Push to GitHub** (already connected to `origin`):
    ```
-   git remote add origin https://github.com/<you>/<repo>.git
-   git push -u origin main
+   git push origin main
    ```
-2. **Create the Pages project** — Cloudflare dashboard → **Workers & Pages** →
-   **Create** → **Pages** → **Connect to Git** → pick the repo. Build settings:
-   - Framework preset: **Vite** (or None)
+2. **Build & deploy commands** (Cloudflare project → **Settings → Build**):
    - Build command: `npm run build`
-   - Build output directory: `dist`
-3. **Add environment variables** (Pages project → **Settings → Environment
-   variables**), for **Production** (and Preview):
-   - `STRIPE_SECRET_KEY` = your `sk_live_…` (mark as a **Secret**)
-   - `VITE_STRIPE_PUBLISHABLE_KEY` = your `pk_live_…`
-   Redeploy after adding them (the publishable key is baked in at build time).
-4. **Compatibility flag** — `wrangler.toml` already sets `nodejs_compat`. If the
-   Function errors, also add it under **Settings → Functions → Compatibility
-   flags** for Production and Preview.
-5. **Custom domain** — Pages project → **Custom domains** → **Set up a domain** →
-   enter your Cloudflare-managed domain. Cloudflare adds the DNS automatically.
+   - Deploy command: `npx wrangler deploy`
+3. **Environment variables / secrets** (project → **Settings → Variables and Secrets**):
+   - `STRIPE_SECRET_KEY` = your `sk_live_…` — add as an **encrypted Secret** (runtime).
+   - `VITE_STRIPE_PUBLISHABLE_KEY` = your `pk_live_…` — must be available at
+     **build time** so Vite can inline it. Add it as a build variable too.
+   Redeploy after adding them.
+4. **Custom domain** — project → **Settings → Domains & Routes** → **Add** →
+   your Cloudflare-managed domain.
 
 Every `git push` to `main` now auto-builds and deploys.

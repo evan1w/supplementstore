@@ -4,7 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
 import Stripe from 'stripe';
-import { computeAmountCents } from './functions/_lib/pricing.js';
+import { computeAmountCents } from './lib/pricing.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 

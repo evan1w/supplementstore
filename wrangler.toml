@@ -1,12 +1,16 @@
-# Cloudflare Pages configuration.
-# name MUST match your Cloudflare Pages project name exactly.
+# Cloudflare Worker (Workers + Static Assets).
+# name MUST match your Cloudflare project name exactly.
 name = "supplementstore"
 
-# Vite outputs the static site here; Cloudflare serves it as the frontend.
-pages_build_output_dir = "dist"
+# The Worker entry point (handles /api/*; everything else falls back to assets).
+main = "worker.js"
 
-# Recent date enables the modern Workers runtime.
 compatibility_date = "2024-11-01"
 
 # Required for the Stripe SDK to run inside Cloudflare's runtime.
 compatibility_flags = ["nodejs_compat"]
+
+# The built Vite site is served as static assets.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
