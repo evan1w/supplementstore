@@ -11,6 +11,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Expose the publishable key (safe for the browser) so the frontend doesn't
+    // need it baked in at build time.
+    if (url.pathname === '/api/config') {
+      return Response.json({
+        publishableKey:
+          env.VITE_STRIPE_PUBLISHABLE_KEY || env.STRIPE_PUBLISHABLE_KEY || '',
+      });
+    }
+
     if (url.pathname === '/api/create-payment-intent') {
       if (request.method !== 'POST') {
         return new Response('Method Not Allowed', { status: 405 });

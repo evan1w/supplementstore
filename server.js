@@ -30,6 +30,14 @@ const stripe = secretKey ? new Stripe(secretKey) : null;
 // functions/_lib/pricing.js so the two can never disagree on the amount.
 
 // --- API -------------------------------------------------------------------
+// Publishable key for the browser (fetched at runtime, no build-time var).
+app.get('/api/config', (_req, res) => {
+  res.json({
+    publishableKey:
+      process.env.VITE_STRIPE_PUBLISHABLE_KEY || process.env.STRIPE_PUBLISHABLE_KEY || '',
+  });
+});
+
 app.post('/api/create-payment-intent', async (req, res) => {
   if (!stripe) {
     return res.status(503).json({ error: 'Payments are not configured on the server.' });

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { X, ShieldCheck, CheckCircle, ArrowRight, ClipboardCheck, Gift, Truck, AlertTriangle, Loader2 } from 'lucide-react';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements } from '@stripe/react-stripe-js';
@@ -15,10 +15,6 @@ interface CheckoutModalProps {
   onClose: () => void;
   onSuccess: () => void;
 }
-
-// Created once. Null if the publishable key isn't configured yet.
-const PUBLISHABLE_KEY = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY as string | undefined;
-const stripePromise = PUBLISHABLE_KEY ? loadStripe(PUBLISHABLE_KEY) : null;
 
 export default function CheckoutModal({
   cartItems,
@@ -43,6 +39,30 @@ export default function CheckoutModal({
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [orderId] = useState(() => 'ORD-' + Math.floor(100000 + Math.random() * 900000));
+
+  // Publishable key is fetched from the server at runtime (no build-time var).
+  // undefined = still loading, null = not configured, string = ready.
+  const [publishableKey, setPublishableKey] = useState<string | null | undefined>(undefined);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/config')
+      .then((r) => r.json())
+      .then((d) => {
+        if (!cancelled) setPublishableKey(d.publishableKey || null);
+      })
+      .catch(() => {
+        if (!cancelled) setPublishableKey(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const stripePromise = useMemo(
+    () => (publishableKey ? loadStripe(publishableKey) : null),
+    [publishableKey]
+  );
 
   // Stripe PaymentIntent
   const [clientSecret, setClientSecret] = useState<string | null>(null);
@@ -80,7 +100,7 @@ export default function CheckoutModal({
     return () => {
       cancelled = true;
     };
-  }, [step, clientSecret, cartItems, promoCode]);
+  }, [step, clientSecret, cartItems, promoCode, stripePromise]);
 
   const handleFillDemo = () => {
     setShipping({
@@ -269,16 +289,18 @@ export default function CheckoutModal({
             {/* Payment step */}
             {step === 'payment' && (
               <div className="min-h-[260px]">
-                {!stripePromise ? (
+                {publishableKey === undefined ? (
+                  <div className="flex flex-col items-center justify-center h-[260px] gap-3 text-neutral-500">
+                    <Loader2 className="w-6 h-6 animate-spin text-cyan-400" />
+                    <span className="text-xs font-mono">Connecting to payment…</span>
+                  </div>
+                ) : !stripePromise ? (
                   <div className="space-y-3 text-left">
                     <h3 className="font-display font-bold text-lg text-neutral-100 flex items-center gap-2">
-                      <AlertTriangle className="w-5 h-5 text-amber-400" /> Stripe not configured
+                      <AlertTriangle className="w-5 h-5 text-amber-400" /> Payments not available
                     </h3>
                     <p className="text-xs text-neutral-400 leading-relaxed">
-                      Add your <span className="font-mono text-neutral-200">VITE_STRIPE_PUBLISHABLE_KEY</span> (and the
-                      server's <span className="font-mono text-neutral-200">STRIPE_SECRET_KEY</span>) to{' '}
-                      <span className="font-mono text-neutral-200">.env.local</span>, then restart the app to enable live
-                      card payments.
+                      Card payments aren&apos;t set up yet. Please try again shortly, or contact support if this persists.
                     </p>
                     <button
                       onClick={() => setStep('shipping')}
